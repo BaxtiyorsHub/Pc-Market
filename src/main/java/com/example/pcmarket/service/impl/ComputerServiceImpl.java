@@ -58,7 +58,7 @@ public class ComputerServiceImpl implements ComputerService {
         Computer computer = byId.get();
         setFields(computer, computerDto);
         String message = computerDto.getName() + " nomli computer tahrirlandi!";
-        return CommonResult.ok(message, HttpStatus.CREATED).getBody();
+        return CommonResult.ok(message, HttpStatus.ACCEPTED).getBody();
     }
 
     @Override
