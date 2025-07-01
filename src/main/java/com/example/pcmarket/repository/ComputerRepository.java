@@ -1,4 +1,7 @@
 package com.example.pcmarket.repository;
 
-public interface ComputerReposiitory {
+import com.example.pcmarket.entity.Computer;
+import org.springframework.data.jpa.repository.JpaRepository;
+
+public interface ComputerRepository extends JpaRepository<Computer, Long> {
 }

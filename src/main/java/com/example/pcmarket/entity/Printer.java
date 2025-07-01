@@ -1,4 +1,4 @@
-package com.example.pcmarket;
+package com.example.pcmarket.entity;
 
 import jakarta.persistence.*;
 import lombok.*;
@@ -18,6 +18,9 @@ public class Printer {
 
     @Column(name = "name")
     private String name;
+
+    @Column(name = "price")
+    private Double price;
 
     @Column(name = "brand")
     private String brand;

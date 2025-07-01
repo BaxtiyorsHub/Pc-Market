@@ -24,6 +24,9 @@ public class AbcEntity {
     @Column(name = "price")
     private Double price;
 
+    @Column(name = "brand")
+    private String brand;
+
     @Column(name = "ram")
     private String ram;
 
