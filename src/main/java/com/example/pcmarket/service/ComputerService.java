@@ -8,9 +8,7 @@ import java.util.List;
 
 public interface ComputerService {
 
-
     CommonResult<?> create(ComputerDto computerDto);
-
 
     CommonResult<?> readById(Long id);
 
