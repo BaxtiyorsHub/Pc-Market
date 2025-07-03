@@ -4,6 +4,7 @@ import com.example.pcmarket.entity.GamingChairEntity;
 import com.example.pcmarket.payload.GamingChairDTO;
 import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;
+import org.mapstruct.MappingTarget;
 
 @Mapper(componentModel = "spring")
 public interface GamingChairMapper extends BaseMapper<GamingChairDTO, GamingChairEntity> {
@@ -12,10 +13,9 @@ public interface GamingChairMapper extends BaseMapper<GamingChairDTO, GamingChai
     GamingChairEntity toEntity(GamingChairDTO dto);
 
     @Override
-    @Mapping(target = "id", ignore = true)
     GamingChairDTO toDTO(GamingChairEntity entity);
 
     @Override
     @Mapping(target = "id", ignore = true)
-    GamingChairEntity update(GamingChairEntity entity, GamingChairDTO dto);
+    GamingChairEntity update(@MappingTarget GamingChairEntity entity, GamingChairDTO dto);
 }

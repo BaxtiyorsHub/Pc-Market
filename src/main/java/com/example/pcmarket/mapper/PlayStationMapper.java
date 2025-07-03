@@ -4,6 +4,7 @@ import com.example.pcmarket.entity.PlayStationEntity;
 import com.example.pcmarket.payload.PlayStationDTO;
 import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;
+import org.mapstruct.MappingTarget;
 
 @Mapper(componentModel = "spring")
 public interface PlayStationMapper extends BaseMapper<PlayStationDTO, PlayStationEntity> {
@@ -12,10 +13,9 @@ public interface PlayStationMapper extends BaseMapper<PlayStationDTO, PlayStatio
     PlayStationEntity toEntity(PlayStationDTO dto);
 
     @Override
-    @Mapping(target = "id", ignore = true)
     PlayStationDTO toDTO(PlayStationEntity entity);
 
     @Override
     @Mapping(target = "id", ignore = true)
-    PlayStationEntity update(PlayStationEntity entity, PlayStationDTO dto);
+    PlayStationEntity update(@MappingTarget PlayStationEntity entity, PlayStationDTO dto);
 }

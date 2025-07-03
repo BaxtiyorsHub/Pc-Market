@@ -4,6 +4,7 @@ import com.example.pcmarket.entity.AccessoriesEntity;
 import com.example.pcmarket.payload.AccessoriesDTO;
 import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;
+import org.mapstruct.MappingTarget;
 
 @Mapper(componentModel = "spring")
 public interface AccessoriesMapper extends BaseMapper<AccessoriesDTO, AccessoriesEntity> {
@@ -12,10 +13,9 @@ public interface AccessoriesMapper extends BaseMapper<AccessoriesDTO, Accessorie
     AccessoriesEntity toEntity(AccessoriesDTO dto);
 
     @Override
-    @Mapping(target = "id", ignore = true)
     AccessoriesDTO toDTO(AccessoriesEntity entity);
 
     @Override
     @Mapping(target = "id", ignore = true)
-    AccessoriesEntity update(AccessoriesEntity entity, AccessoriesDTO dto);
+    AccessoriesEntity update(@MappingTarget AccessoriesEntity entity, AccessoriesDTO dto);
 }

@@ -1,21 +1,21 @@
 package com.example.pcmarket.mapper;
 
-import com.example.pcmarket.entity.PeripheralEntity;
+import com.example.pcmarket.entity.CaseForPcEntity;
 import com.example.pcmarket.payload.PeripheralDTO;
 import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;
+import org.mapstruct.MappingTarget;
 
 @Mapper(componentModel = "spring")
-public interface PeripheralMapper extends BaseMapper<PeripheralDTO, PeripheralEntity> {
+public interface PeripheralMapper extends BaseMapper<PeripheralDTO, CaseForPcEntity> {
     @Override
     @Mapping(target = "id", ignore = true)
-    PeripheralEntity toEntity(PeripheralDTO dto);
+    CaseForPcEntity toEntity(PeripheralDTO dto);
+
+    @Override
+    PeripheralDTO toDTO(CaseForPcEntity entity);
 
     @Override
     @Mapping(target = "id", ignore = true)
-    PeripheralDTO toDTO(PeripheralEntity entity);
-
-    @Override
-    @Mapping(target = "id", ignore = true)
-    PeripheralEntity update(PeripheralEntity entity, PeripheralDTO dto);
+    CaseForPcEntity update(@MappingTarget CaseForPcEntity entity, PeripheralDTO dto);
 }
