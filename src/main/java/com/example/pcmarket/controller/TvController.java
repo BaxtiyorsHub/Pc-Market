@@ -11,6 +11,4 @@ import org.springframework.web.bind.annotation.RestController;
 public class TvController {
 
     private final TvService tvService;
-
-
 }
