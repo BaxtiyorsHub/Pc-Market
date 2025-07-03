@@ -9,5 +9,6 @@ import org.springframework.web.bind.annotation.RestController;
 @RequestMapping("/peripheral-for-pc")
 @RequiredArgsConstructor
 public class PeripheralForPCController {
+
     private final PeripheralService peripheralService;
 }

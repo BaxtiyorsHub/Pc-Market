@@ -2,21 +2,22 @@ package com.example.pcmarket.base.impl;
 
 import com.example.pcmarket.base.BaseService;
 import com.example.pcmarket.mapper.BaseMapper;
-import lombok.RequiredArgsConstructor;
 import org.springframework.data.jpa.repository.JpaRepository;
-import org.springframework.stereotype.Service;
 
-@Service
-@RequiredArgsConstructor
 public abstract class BaseServiceImpl<
         R extends JpaRepository<E, String>, // repository
-        M extends BaseMapper<D, E>,       // mapper for toEntity, toDTO
-        D,                               // DTO
-        E                                // Entity
+        M extends BaseMapper<D, E>,         // mapper for toEntity, toDTO
+        D,                                  // DTO
+        E                                   // Entity
         > implements BaseService<D, E> {
 
-    private R repository;
-    private M mapper;
+    private final R repository;
+    private final M mapper;
+
+    public BaseServiceImpl(R repository, M mapper) {
+        this.repository = repository;
+        this.mapper = mapper;
+    }
 
     @Override
     public E create(D dto) {

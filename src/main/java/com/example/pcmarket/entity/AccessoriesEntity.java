@@ -11,6 +11,6 @@ import lombok.Setter;
 public class AccessoriesEntity {
     @Id
     @GeneratedValue(strategy = GenerationType.UUID)
-    private String accessoriesId;
+    private String id;
 
 }

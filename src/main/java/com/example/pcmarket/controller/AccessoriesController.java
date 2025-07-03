@@ -9,5 +9,6 @@ import org.springframework.web.bind.annotation.RestController;
 @RestController
 @RequestMapping("/accessories")
 public class AccessoriesController {
+
     private final AccessoriesService accessoriesService;
 }

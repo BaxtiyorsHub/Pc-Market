@@ -7,6 +7,6 @@ import lombok.Setter;
 @Getter
 public class AirConditionerDTO {
 
-    private String conditionerId;
+    private String id;
 
 }

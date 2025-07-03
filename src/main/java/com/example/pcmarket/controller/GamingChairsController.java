@@ -9,5 +9,6 @@ import org.springframework.web.bind.annotation.RestController;
 @RequiredArgsConstructor
 @RequestMapping("/gaming-chairs")
 public class GamingChairsController {
+
     private final GamingChairsService gamingChairsService;
 }

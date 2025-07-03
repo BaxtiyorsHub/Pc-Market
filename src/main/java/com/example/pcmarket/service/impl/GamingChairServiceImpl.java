@@ -1,31 +1,20 @@
 package com.example.pcmarket.service.impl;
 
+import com.example.pcmarket.base.impl.BaseServiceImpl;
 import com.example.pcmarket.entity.GamingChairEntity;
+import com.example.pcmarket.mapper.GamingChairMapper;
 import com.example.pcmarket.payload.GamingChairDTO;
+import com.example.pcmarket.repository.GamingChairRepository;
 import com.example.pcmarket.service.GamingChairsService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
-@RequiredArgsConstructor
 @Service
-public class GamingChairServiceImpl implements GamingChairsService {
-    @Override
-    public GamingChairEntity create(GamingChairDTO dto) {
-        return null;
-    }
+public class GamingChairServiceImpl
+        extends BaseServiceImpl<GamingChairRepository, GamingChairMapper, GamingChairDTO, GamingChairEntity>
+        implements GamingChairsService {
 
-    @Override
-    public GamingChairEntity get(String id) {
-        return null;
-    }
-
-    @Override
-    public GamingChairEntity update(String id, GamingChairDTO dto) {
-        return null;
-    }
-
-    @Override
-    public boolean delete(String id) {
-        return false;
+    public GamingChairServiceImpl(GamingChairRepository repository, GamingChairMapper mapper) {
+        super(repository, mapper);
     }
 }
