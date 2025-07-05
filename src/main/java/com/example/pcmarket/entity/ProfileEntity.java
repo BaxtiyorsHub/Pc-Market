@@ -24,21 +24,24 @@ public class ProfileEntity {
     private String name;
 
     @Column(name = "phone_number")
-    private String phoneNumber;
+    private String phone;
 
     @Column(name = "password")
     private String password;
 
+    @Column(name = "region_id")
+    private Short regionId;
+    @JoinColumn(name = "region_id", insertable = false, updatable = false)
+    @ManyToOne(fetch = FetchType.LAZY)
+    private RegionEntity regionEntity;
+
     @Enumerated(EnumType.STRING)
     @Column(name = "role")
-    private ProfileRole role;
+    private ProfileRole role = ProfileRole.USER;
 
     @Enumerated(EnumType.STRING)
     @Column(name = "status")
-    private StatusProfile status;
-
-    @Column(name = "region_id")
-    private Short regionId;
+    private StatusProfile status = StatusProfile.NOT_ACTIVE;
 
     @JoinColumn(name = "region_id", insertable = false, updatable = false)
     @ManyToOne(fetch = FetchType.LAZY)

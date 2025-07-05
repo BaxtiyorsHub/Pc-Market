@@ -16,6 +16,7 @@ import java.util.Map;
 
 public class JwtUtil {
     private static final int tokenLiveTime = 1000 * 3600 * 24; // 1-day
+    private static final long refreshTokenLiveTime = 1000L * 3600 * 24 * 30; // 30-days
     @Value("${jwt.secretKey}")
     private static String secretKey;
 
@@ -51,16 +52,13 @@ public class JwtUtil {
         String roleStr = (String) claims.get("role");
         ProfileRole role = ProfileRole.valueOf(roleStr);
 
-        JwtDTO jwtDTO = new JwtDTO();
-        jwtDTO.setUsername(username);
-        jwtDTO.setRole(role);
-        return jwtDTO;
+        return new JwtDTO(username, claims.get("code").toString(), role);
     }
 
     /**
      * Ro'yxatdan o'tish tokeni
      */
-    public static String encodeForRegistration(String username, Integer code) {
+    public static String encodeForRegistration(String username, String code) {
         Map<String, Object> extraClaims = new HashMap<>();
         extraClaims.put("code", code);
 
@@ -85,13 +83,32 @@ public class JwtUtil {
                 .parseClaimsJws(token)
                 .getBody();
 
-        String username = claims.getSubject();
-        Integer code = (Integer) claims.get("code");
+        return new JwtDTO(claims.getSubject(), claims.get("code").toString());
+    }
 
-        JwtDTO jwtDTO = new JwtDTO();
-        jwtDTO.setUsername(username);
-        jwtDTO.setCode(code.toString());
-        return jwtDTO;
+    public static boolean isTokenExpired(String token) {
+        return Jwts
+                .parserBuilder()
+                .setSigningKey(getSignKey())
+                .build()
+                .parseClaimsJws(token)
+                .getBody()
+                .getExpiration()
+                .after(new Date());
+    }
+
+    public static String refreshToken(String phone, String role) {
+        Map<String, Object> extraClaims = new HashMap<>();
+        extraClaims.put("role", role);
+
+        return Jwts
+                .builder()
+                .setClaims(extraClaims)
+                .setSubject(phone)
+                .setIssuedAt(new Date(System.currentTimeMillis()))
+                .setExpiration(new Date(System.currentTimeMillis() + refreshTokenLiveTime))
+                .signWith(getSignKey(), SignatureAlgorithm.HS256)
+                .compact();
     }
 
     /**

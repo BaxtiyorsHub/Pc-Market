@@ -30,7 +30,7 @@ public class SecurityConfig {
         // authentication - Foydalanuvchining identifikatsiya qilish.
         // Ya'ni berilgan login va parolli user bor yoki yo'qligini aniqlash.
         final DaoAuthenticationProvider authenticationProvider = new DaoAuthenticationProvider();
-        authenticationProvider.setUserDetailsService(userDetailsService);
+        authenticationProvider.setUserDetailsService(userDetailService);
         authenticationProvider.setPasswordEncoder(bCryptPasswordEncoder);
         return authenticationProvider;
     }
