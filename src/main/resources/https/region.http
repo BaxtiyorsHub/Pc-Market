@@ -1,0 +1,14 @@
+### GET request to example server
+GET https://examples.http-client.intellij.net/get
+    ?generated-in=IntelliJ IDEA
+
+### create
+POST localhost:8080/region/create
+Content-Type: application/json
+
+{
+  "nameUz": "Toshkent",
+  "nameRU": "Ташкент",
+  "nameEn": "Tashkent",
+  "regionKey": "TASH"
+}

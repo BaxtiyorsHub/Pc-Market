@@ -23,4 +23,6 @@ public class AuthController {
             @RequestBody RegistrationDTO dto){
         return ResponseEntity.ok(authService.registration(dto));
     }
+
+
 }

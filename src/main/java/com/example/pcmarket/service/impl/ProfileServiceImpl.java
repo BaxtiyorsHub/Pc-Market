@@ -14,13 +14,12 @@ import java.util.Optional;
 public class ProfileServiceImpl
         extends BaseServiceImpl<ProfileRepository, ProfileMapper, ProfileDTO, ProfileEntity>
         implements ProfileService {
+
     private final ProfileRepository profileRepository;
-    private final ProfileMapper profileMapper;
 
     public ProfileServiceImpl(ProfileRepository repository, ProfileMapper mapper, ProfileRepository profileRepository, ProfileMapper profileMapper) {
         super(repository, mapper);
         this.profileRepository = profileRepository;
-        this.profileMapper = profileMapper;
     }
 
     @Override

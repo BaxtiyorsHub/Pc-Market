@@ -27,6 +27,7 @@ public class CustomUserDetailService implements UserDetailsService {
         ProfileEntity profile = fromDb.get();
         return new CustomUserDetail(
                 profile.getId(),
+                profile,
                 profile.getPhone(),
                 profile.getPassword(),
                 profile.getStatus(),

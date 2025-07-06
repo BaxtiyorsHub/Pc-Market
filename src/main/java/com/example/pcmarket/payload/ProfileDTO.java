@@ -1,22 +1,27 @@
 package com.example.pcmarket.payload;
 
 import com.fasterxml.jackson.annotation.JsonInclude;
-import lombok.Getter;
-import lombok.NonNull;
-import lombok.RequiredArgsConstructor;
-import lombok.Setter;
+import jakarta.validation.constraints.NotBlank;
+import lombok.*;
 
 @Setter
 @Getter
-@JsonInclude(JsonInclude.Include.NON_NULL)
 @RequiredArgsConstructor
+@JsonInclude(JsonInclude.Include.NON_NULL)
+@NoArgsConstructor
+@AllArgsConstructor
 public class ProfileDTO {
+    private String id;
+    @NotBlank(message = "Name required")
     @NonNull
     private String name;
+    @NotBlank(message = "Phone number required")
     @NonNull
     private String phone;
+    @NotBlank(message = "Password required")
     @NonNull
     private String password;
+    @NotBlank(message = "Region Id required")
     @NonNull
     private String regionId;
     private String role;
