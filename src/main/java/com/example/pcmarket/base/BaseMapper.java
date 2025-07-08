@@ -1,4 +1,4 @@
-package com.example.pcmarket.mapper;
+package com.example.pcmarket.base;
 
 
 public interface BaseMapper<D, E> {

@@ -1,5 +1,6 @@
 package com.example.pcmarket.mapper;
 
+import com.example.pcmarket.base.BaseMapper;
 import com.example.pcmarket.entity.CaseForPcEntity;
 import com.example.pcmarket.payload.PeripheralDTO;
 import org.mapstruct.Mapper;

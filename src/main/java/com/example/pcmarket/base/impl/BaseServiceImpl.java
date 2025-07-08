@@ -1,7 +1,7 @@
 package com.example.pcmarket.base.impl;
 
 import com.example.pcmarket.base.BaseService;
-import com.example.pcmarket.mapper.BaseMapper;
+import com.example.pcmarket.base.BaseMapper;
 import org.springframework.data.jpa.repository.JpaRepository;
 
 public abstract class BaseServiceImpl<
