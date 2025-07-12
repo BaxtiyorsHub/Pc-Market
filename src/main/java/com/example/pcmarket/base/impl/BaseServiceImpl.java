@@ -2,6 +2,7 @@ package com.example.pcmarket.base.impl;
 
 import com.example.pcmarket.base.BaseService;
 import com.example.pcmarket.base.BaseMapper;
+import jakarta.transaction.Transactional;
 import org.springframework.data.jpa.repository.JpaRepository;
 
 public abstract class BaseServiceImpl<
@@ -19,29 +20,37 @@ public abstract class BaseServiceImpl<
         this.mapper = mapper;
     }
 
+    @Transactional
     @Override
-    public E create(D dto) {
-        E entity = mapper.toEntity(dto);
-        return repository.save(entity);
+    public D create(D dto) {
+        return mapper.toDTO(
+                repository.save(mapper.toEntity(dto)));
     }
 
     @Override
-    public E get(String id) {
+    public E getEntity(String id) {
         return repository
                 .findById(id)
                 .orElseThrow(() -> new RuntimeException("Not found"));
     }
 
     @Override
-    public E update(String id, D dto) {
-        E entity = get(id);
-        E updated = mapper.update(entity, dto);
-        return repository.save(updated);
+    public D getDTO(String id) {
+        return mapper.toDTO(getEntity(id));
+    }
+
+    @Transactional
+    @Override
+    public D update(String id, D dto) {
+        return mapper.toDTO(
+                repository.save(
+                        mapper.update(getEntity(id), dto)));
     }
 
     @Override
+    @Transactional
     public boolean delete(String id) {
-        E e = get(id);
+        E e = getEntity(id);
         repository.delete(e);
         return true;
     }
