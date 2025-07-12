@@ -4,7 +4,6 @@ import com.example.pcmarket.enums.ProfileRole;
 import com.example.pcmarket.payload.JwtDTO;
 import io.jsonwebtoken.Claims;
 import io.jsonwebtoken.Jwts;
-import io.jsonwebtoken.SignatureAlgorithm;
 import io.jsonwebtoken.io.Decoders;
 import io.jsonwebtoken.security.Keys;
 import org.springframework.beans.factory.annotation.Value;
@@ -21,7 +20,7 @@ public class JwtUtil {
     private static String secretKey;
 
     /**
-     * Auth token yaratish (login qilganda)
+     * General
      */
     public static String encode(String username, ProfileRole role) {
         Map<String, Object> extraClaims = new HashMap<>();
@@ -29,11 +28,11 @@ public class JwtUtil {
 
         return Jwts
                 .builder()
-                .setClaims(extraClaims)
-                .setSubject(username)
-                .setIssuedAt(new Date(System.currentTimeMillis()))
-                .setExpiration(new Date(System.currentTimeMillis() + tokenLiveTime))
-                .signWith(getSignKey(), SignatureAlgorithm.HS256)
+                .claims(extraClaims)
+                .subject(username)
+                .issuedAt(new Date(System.currentTimeMillis()))
+                .expiration(new Date(System.currentTimeMillis() + tokenLiveTime))
+                .signWith(getSignKey())
                 .compact();
     }
 
@@ -42,11 +41,11 @@ public class JwtUtil {
      */
     public static JwtDTO decode(String token) {
         Claims claims = Jwts
-                .parserBuilder()
-                .setSigningKey(getSignKey())
+                .parser()
+                .verifyWith(getSignKey())
                 .build()
-                .parseClaimsJws(token)
-                .getBody();
+                .parseSignedClaims(token)
+                .getPayload();
 
         String username = claims.getSubject();
         String roleStr = (String) claims.get("role");
@@ -64,11 +63,11 @@ public class JwtUtil {
 
         return Jwts
                 .builder()
-                .setClaims(extraClaims)
-                .setSubject(username)
-                .setIssuedAt(new Date(System.currentTimeMillis()))
-                .setExpiration(new Date(System.currentTimeMillis() + tokenLiveTime))
-                .signWith(getSignKey(), SignatureAlgorithm.HS256)
+                .claims(extraClaims)
+                .subject(username)
+                .issuedAt(new Date(System.currentTimeMillis()))
+                .expiration(new Date(System.currentTimeMillis() + tokenLiveTime))
+                .signWith(getSignKey(), Jwts.SIG.HS256)
                 .compact();
     }
 
@@ -77,22 +76,22 @@ public class JwtUtil {
      */
     public static JwtDTO decodeRegistrationToken(String token) {
         Claims claims = Jwts
-                .parserBuilder()
-                .setSigningKey(getSignKey())
+                .parser()
+                .verifyWith(getSignKey())
                 .build()
-                .parseClaimsJws(token)
-                .getBody();
+                .parseSignedClaims(token)
+                .getPayload();
 
         return new JwtDTO(claims.getSubject(), claims.get("code").toString());
     }
 
     public static boolean isTokenExpired(String token) {
         return Jwts
-                .parserBuilder()
-                .setSigningKey(getSignKey())
+                .parser()
+                .verifyWith(getSignKey())
                 .build()
-                .parseClaimsJws(token)
-                .getBody()
+                .parseSignedClaims(token)
+                .getPayload()
                 .getExpiration()
                 .after(new Date());
     }
@@ -103,11 +102,11 @@ public class JwtUtil {
 
         return Jwts
                 .builder()
-                .setClaims(extraClaims)
-                .setSubject(phone)
-                .setIssuedAt(new Date(System.currentTimeMillis()))
-                .setExpiration(new Date(System.currentTimeMillis() + refreshTokenLiveTime))
-                .signWith(getSignKey(), SignatureAlgorithm.HS256)
+                .claims(extraClaims)
+                .subject(phone)
+                .issuedAt(new Date(System.currentTimeMillis()))
+                .expiration(new Date(System.currentTimeMillis() + refreshTokenLiveTime))
+                .signWith(getSignKey())
                 .compact();
     }
 

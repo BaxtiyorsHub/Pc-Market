@@ -16,7 +16,6 @@ import java.util.Optional;
 @RequiredArgsConstructor
 public class CustomUserDetailService implements UserDetailsService {
 
-    private final ProfileRepository profileRepository;
     private final ProfileService profileService;
 
     @Override
