@@ -1,6 +1,5 @@
 package com.example.pcmarket.controller;
 
-import com.example.pcmarket.entity.RegionEntity;
 import com.example.pcmarket.payload.RegionDTO;
 import com.example.pcmarket.service.RegionService;
 import lombok.RequiredArgsConstructor;
