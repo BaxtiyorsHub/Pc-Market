@@ -18,7 +18,7 @@ public class RegionController {
     private final RegionService regionService;
 
     @PostMapping("/create")
-    public ResponseEntity<RegionEntity> createRegion(
+    public ResponseEntity<RegionDTO> createRegion(
             @RequestBody RegionDTO regionDTO
     ){
         return ResponseEntity.ok(regionService.create(regionDTO));

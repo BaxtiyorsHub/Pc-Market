@@ -19,6 +19,6 @@ public class CategoryController {
         return ResponseEntity.ok(categoryService.create(categoryDTO));
     }
 
-    @PutMapping("/update")
-    public ResponseEntity<CategoryDTO>
+    /*@PutMapping("/update")
+    public ResponseEntity<CategoryDTO>*/
 }

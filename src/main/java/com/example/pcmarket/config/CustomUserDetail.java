@@ -15,7 +15,6 @@ import java.util.List;
 
 @Getter
 @AllArgsConstructor
-@RequiredArgsConstructor
 public class CustomUserDetail implements UserDetails {
 
     private final String profileId;
